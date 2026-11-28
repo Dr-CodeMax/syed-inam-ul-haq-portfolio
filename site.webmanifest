@@ -3,8 +3,8 @@
   "short_name": "SIH",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#071b16",
-  "theme_color": "#071b16",
+  "background_color": "#061d15",
+  "theme_color": "#061d15",
   "icons": [
     {
       "src": "android-chrome-192x192.png",

@@ -117,52 +117,16 @@ ul {
   transform: translateY(0);
 }
 
-.ambient {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  border-radius: 50%;
-  filter: blur(2px);
-}
-
-/* A soft, fixed gold wash drifts at a slower rate than the page on scroll. */
-.gold-water {
+/* Dedicated engineering environment, always behind content and interaction. */
+.engineering-canvas {
   position: fixed;
   z-index: 0;
-  inset: -18vh -12vw;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
-  opacity: 0.25;
-  background:
-    radial-gradient(ellipse at 78% 17%, rgba(229, 190, 91, 0.18), transparent 23%),
-    radial-gradient(ellipse at 18% 56%, rgba(198, 156, 54, 0.11), transparent 25%),
-    radial-gradient(ellipse at 68% 84%, rgba(246, 218, 143, 0.1), transparent 21%);
-  filter: blur(34px);
-  transform: translate3d(0, var(--gold-drift, 0px), 0);
-  will-change: transform;
-}
-
-.ambient-one {
-  width: 560px;
-  height: 560px;
-  right: -260px;
-  top: 80px;
-  background: radial-gradient(
-    circle,
-    rgba(205, 180, 119, 0.12),
-    transparent 69%
-  );
-}
-
-.ambient-two {
-  width: 470px;
-  height: 470px;
-  left: -300px;
-  top: 1250px;
-  background: radial-gradient(
-    circle,
-    rgba(67, 116, 111, 0.12),
-    transparent 70%
-  );
+  background: #061d15;
 }
 
 main,
@@ -181,7 +145,7 @@ section {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(6, 29, 21, 0.9);
+  background: rgba(6, 29, 21, 0.78);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -189,7 +153,7 @@ section {
 }
 
 .site-header.is-scrolled {
-  background: rgba(6, 29, 21, 0.98);
+  background: rgba(6, 29, 21, 0.9);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
 }
 
@@ -256,9 +220,8 @@ section {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.6vw, 34px);
-  padding: 0;
   gap: clamp(14px, 2.2vw, 30px);
+  padding: 0;
 }
 
 .nav-links a,
@@ -314,11 +277,12 @@ section {
 .nav-cta:hover {
   border-color: var(--gold);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(210, 180, 108, 0.09);
 }
 
-.nav-cta span,
-.inline-link span,
-.project-link span {
+.nav-cta .arrow-mark,
+.inline-link .arrow-mark,
+.project-link .arrow-mark {
   color: var(--gold);
   margin-left: 6px;
 }
@@ -433,17 +397,51 @@ h1 em,
     box-shadow 0.3s ease;
 }
 
-.button span {
-  font-size: 15px;
+.arrow-mark {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform 0.3s var(--ease);
 }
 
-.button:hover {
-  transform: translateY(-3px);
+.arrow-mark.is-down {
+  transform: rotate(90deg);
 }
 
-.button:hover span {
-  transform: translate(3px, -2px);
+.button .arrow-mark {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  margin-left: 0;
+  color: currentColor;
+}
+
+.button .arrow-mark.is-down {
+  transform: rotate(90deg);
+}
+
+.button:hover .arrow-mark {
+  transform: translate(2px, -2px);
+}
+
+.button:hover .arrow-mark.is-down {
+  transform: rotate(90deg) translate(2px, -2px);
+}
+
+.button .arrow-mark path {
+  vector-effect: non-scaling-stroke;
+}
+
+.button:hover {
+  transform: translateY(-2px);
 }
 
 .button-primary {
@@ -455,7 +453,7 @@ h1 em,
 .button-primary:hover {
   background: var(--gold-light);
   border-color: var(--gold-light);
-  box-shadow: 0 12px 30px rgba(205, 180, 119, 0.14);
+  box-shadow: 0 10px 26px rgba(205, 180, 119, 0.2);
 }
 
 .button-ghost {
@@ -467,6 +465,7 @@ h1 em,
 .button-ghost:hover {
   border-color: var(--gold);
   background: rgba(205, 180, 119, 0.06);
+  box-shadow: 0 8px 24px rgba(205, 180, 119, 0.06);
 }
 
 .inline-link,
@@ -579,6 +578,19 @@ h1 {
     rgba(37, 91, 59, 0.2)
   );
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-aside:hover {
+  border-color: rgba(240, 217, 149, 0.48);
+  background:
+    radial-gradient(
+      circle at var(--profile-spot-x, 72%) var(--profile-spot-y, 34%),
+      rgba(210, 180, 108, 0.075),
+      transparent 38%
+    ),
+    linear-gradient(145deg, rgba(205, 180, 119, 0.095), rgba(11, 48, 32, 0.8) 52%, rgba(37, 91, 59, 0.2));
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.2), 0 0 32px rgba(85, 189, 139, 0.045);
 }
 
 .hero-aside::before,
@@ -611,8 +623,20 @@ h1 {
 }
 
 .seal {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
   color: var(--gold);
-  font-size: 22px;
+}
+
+.seal svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
 }
 
 .monogram {
@@ -733,10 +757,15 @@ h1 {
   letter-spacing: 1.4px;
 }
 
-.marquee-track b {
+.ribbon-separator {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  display: inline-block;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
   color: var(--gold);
-  font-size: 12px;
-  font-weight: 400;
+  opacity: 0.78;
 }
 
 .marquee-strip:hover .marquee-track {
@@ -863,6 +892,8 @@ h1 {
 }
 
 .expertise-card {
+  position: relative;
+  overflow: hidden;
   min-height: 300px;
   padding: 24px 20px;
   border-right: 1px solid var(--line);
@@ -876,7 +907,13 @@ h1 {
 }
 
 .expertise-card:hover {
-  background: rgba(205, 180, 119, 0.045);
+  background: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(85, 189, 139, 0.075),
+    rgba(205, 180, 119, 0.035) 42%,
+    transparent 75%
+  );
+  box-shadow: inset 0 0 0 1px rgba(210, 180, 108, 0.13);
   transform: translateY(-3px);
 }
 
@@ -885,9 +922,22 @@ h1 {
 }
 
 .card-symbol {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
   color: var(--gold);
-  font-size: 28px;
   margin: 23px 0 14px;
+}
+
+.card-symbol svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .expertise-card h3 {
@@ -954,7 +1004,7 @@ h1 {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: rgba(10, 42, 28, 0.88);
+  background: rgba(10, 42, 28, 0.94);
   transition:
     border-color 0.35s ease,
     transform 0.35s var(--ease),
@@ -963,8 +1013,13 @@ h1 {
 
 .project-card:hover {
   border-color: rgba(205, 180, 119, 0.48);
-  transform: translateY(-5px);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.18);
+  background: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(85, 189, 139, 0.065),
+    rgba(10, 42, 28, 0.96) 46%
+  );
+  transform: translateY(-4px);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.22), 0 0 32px rgba(85, 189, 139, 0.045);
 }
 
 .project-featured {
@@ -1098,6 +1153,17 @@ h1 {
   color: var(--emerald);
   font: 6px var(--mono);
   white-space: nowrap;
+}
+
+.preview-heading i::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
 }
 
 .preview-stats {
@@ -1338,8 +1404,12 @@ h1 {
 
 .med-top i {
   margin-left: auto;
-  color: #85c2ae;
-  font-size: 8px;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #85c2ae;
+  box-shadow: 0 0 8px rgba(133, 194, 174, 0.35);
 }
 
 .med-welcome {
@@ -1401,7 +1471,7 @@ h1 {
   font-size: 6px;
 }
 
-.doctor-row > span {
+.doctor-row > .arrow-mark {
   margin-left: auto;
   color: #9ac8b9;
 }
@@ -1587,6 +1657,17 @@ h1 {
   font: 6px var(--mono);
 }
 
+.live-dot::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+}
+
 .map-preview {
   position: relative;
   height: 135px;
@@ -1639,9 +1720,18 @@ h1 {
   transform: rotate(-45deg);
   background: #8c7545;
   color: #fff2c5;
-  font-size: 7px;
+  font-size: 0;
   font-style: normal;
   box-shadow: 0 3px 10px #071f17;
+}
+
+.pin::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: rotate(45deg);
 }
 
 .pin-one {
@@ -1778,6 +1868,16 @@ h1 {
   place-items: center;
   border: 1px solid var(--line-strong);
   color: var(--gold);
+}
+
+.credential-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .credential h3 {
@@ -2388,6 +2488,32 @@ h1 {
 
   .site-footer > .mono {
     white-space: normal;
+  }
+}
+
+@media (hover: none) {
+  .hero-aside:hover {
+    border-color: var(--line-strong);
+    background: linear-gradient(145deg, rgba(205, 180, 119, 0.095), rgba(11, 48, 32, 0.8) 52%, rgba(37, 91, 59, 0.2));
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+  }
+
+  .expertise-card:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .project-card:hover {
+    border-color: var(--line);
+    background: rgba(10, 42, 28, 0.94);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .button:hover,
+  .nav-cta:hover {
+    transform: none;
   }
 }
 
