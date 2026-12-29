@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dr-codemax.github.io/syed-inam-ul-haq-portfolio/sitemap.xml
