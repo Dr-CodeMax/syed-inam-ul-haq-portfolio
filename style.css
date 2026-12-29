@@ -2616,3 +2616,238 @@ h1 {
     font-size: 11px;
   }
 }
+
+
+
+/* =========================================================
+   SIH PORTFOLIO — FINAL REFINEMENTS
+   Royal Emerald / Luminous Gold Edition
+   ========================================================= */
+
+/* 1. Prevent grid and flex children from causing overflow */
+
+.hero-copy,
+.hero-aside,
+.section-intro,
+.work-heading-row,
+.project-content,
+.timeline-column {
+  min-width: 0;
+}
+
+.hero-description,
+.aside-description,
+.about-copy p,
+.contact-copy,
+.project-content > p {
+  overflow-wrap: break-word;
+}
+
+/* 2. Improve profile card content stability */
+
+.hero-aside {
+  isolation: isolate;
+}
+
+.aside-top,
+.monogram,
+.ornament-rule,
+.aside-title,
+.aside-description,
+.aside-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.aside-title,
+.aside-title em {
+  overflow-wrap: break-word;
+}
+
+.aside-bottom {
+  align-items: center;
+}
+
+.aside-bottom span {
+  white-space: nowrap;
+}
+
+/* 3. Professional photograph styling
+   Applies when an image with class="profile-photo"
+   is added inside .hero-aside.
+   Does not replace the existing SIH monogram. */
+
+.hero-aside img.profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* 4. Improve image rendering across the portfolio */
+
+.project-visual img,
+.project-card img {
+  height: auto;
+  max-width: 100%;
+}
+
+.project-visual img {
+  object-fit: cover;
+}
+
+/* 5. Better keyboard navigation */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* 6. Prevent accidental horizontal scrolling */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* 7. Tablet refinements */
+
+@media (max-width: 1000px) {
+  .hero-copy,
+  .hero-aside {
+    width: 100%;
+  }
+
+  .hero-aside {
+    min-width: 0;
+  }
+
+  .hero-description {
+    line-height: 1.85;
+  }
+}
+
+/* 8. Mobile refinements */
+
+@media (max-width: 760px) {
+  .hero {
+    width: calc(100% - 38px);
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .hero-aside {
+    max-width: 470px;
+    margin-inline: auto;
+  }
+
+  .hero-meta {
+    row-gap: 12px;
+  }
+
+  .contact-panel {
+    overflow: hidden;
+  }
+
+  .contact-panel h2 {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .project-content,
+  .contact-content {
+    min-width: 0;
+  }
+}
+
+/* 9. Small mobile refinements */
+
+@media (max-width: 430px) {
+  .hero {
+    gap: 34px;
+  }
+
+  .hero-aside {
+    padding: 20px;
+    min-height: 330px;
+  }
+
+  .monogram {
+    letter-spacing: -5px;
+  }
+
+  .aside-title {
+    font-size: 19px;
+  }
+
+  .aside-title em {
+    font-size: 21px;
+  }
+
+  .aside-description {
+    max-width: 100%;
+  }
+
+  .aside-bottom {
+    gap: 6px;
+  }
+
+  .aside-bottom span {
+    padding: 5px 7px;
+  }
+
+  .contact-panel {
+    padding: 26px 20px;
+  }
+}
+
+/* 10. Touch-device interaction refinements */
+
+@media (hover: none) {
+  .hero-aside {
+    transform: none;
+  }
+
+  .hero-aside:active {
+    border-color: var(--line-strong);
+  }
+
+  .button:active,
+  .nav-cta:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 11. Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   END OF FINAL REFINEMENTS
+   ========================================================= */
+
